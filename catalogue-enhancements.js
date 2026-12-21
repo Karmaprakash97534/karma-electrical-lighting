@@ -56,16 +56,16 @@
     ["CP PLUS Dome CCTV Camera","Networking & CCTV","CP Plus","Indoor video surveillance camera range","DOME CAMERA"],
     ["CP PLUS DVR / NVR Recorder","Networking & CCTV","CP Plus","Video recording and surveillance system products","DVR NVR"]
   ];
-  brandExpansion.forEach((x,i)=>products.push({
-    id:40+i,name:x[0],category:x[1],brand:x[2],desc:x[3],symbol:"✦",tag:x[4],
-    image:imagePool[i%imagePool.length]
-  }));
   const imagePool=[
     "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=900&q=85",
     "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85",
     "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85"
   ];
+  brandExpansion.forEach((x,i)=>products.push({
+    id:40+i,name:x[0],category:x[1],brand:x[2],desc:x[3],symbol:"✦",tag:x[4],
+    image:imagePool[i%imagePool.length]
+  }));
   extra.forEach((x,i)=>products.push({id:15+i,name:x[0],category:x[1],brand:x[2],desc:x[3],symbol:"✦",tag:x[4],image:imagePool[i%imagePool.length]}));
   const section=document.querySelector(".products-section");
   const heading=section?.querySelector(".section-heading");
