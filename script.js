@@ -22,3 +22,30 @@ document.querySelectorAll('.category[data-filter]').forEach(b=>b.addEventListene
 document.getElementById('menuToggle').onclick=()=>document.querySelector('.header nav').classList.toggle('open');
 document.getElementById('year').textContent=new Date().getFullYear();
 renderProducts();
+
+
+document.getElementById('inquiryForm')?.addEventListener('submit',function(event){
+  event.preventDefault();
+  const form=event.currentTarget;
+  const data=new FormData(form);
+  const name=String(data.get('customerName')||'').trim();
+  const phone=String(data.get('customerPhone')||'').trim();
+  const product=String(data.get('product')||'').trim();
+  const quantity=String(data.get('quantity')||'').trim();
+  const location=String(data.get('location')||'').trim();
+  const message=String(data.get('message')||'').trim();
+  const error=document.getElementById('inquiryError');
+  if(!form.reportValidity()) return;
+  if(!/^[6-9][0-9]{9}$/.test(phone)){error.textContent='Please enter a valid 10-digit Indian mobile number.';return;}
+  error.textContent='';
+  const textMessage=[
+    'Hello Karma Brothers, I would like to make an enquiry.',
+    'Name: '+name,
+    'Mobile: '+phone,
+    'Requirement: '+product,
+    'Quantity: '+(quantity||'Not specified'),
+    'Delivery location: '+location,
+    'Message: '+(message||'Not specified')
+  ].join('\n');
+  window.open('https://wa.me/918120702868?text='+encodeURIComponent(textMessage),'_blank','noopener,noreferrer');
+});
