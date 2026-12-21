@@ -27,6 +27,39 @@
     ["Cable Tray & Raceway","Installation Materials","Karma Brothers","Cable management for projects","CABLE MANAGEMENT"],
     ["Electrical Panel Accessories","Switchgear","ABB · Schneider · Siemens","Panel accessories and control components","PANEL"]
   ];
+  const brandExpansion = [
+    ["FR / FRLS House Wire","Cables & Wires","Polycab","Residential and commercial building wire range","HOUSE WIRE"],
+    ["Armoured LT Power Cable","Cables & Wires","Polycab","Power cable range for commercial and industrial projects","POWER CABLE"],
+    ["Polycab MCB & Distribution Board","Switchgear","Polycab","Low-voltage protection and distribution range","SWITCHGEAR"],
+    ["Havells MCB / RCCB","Switchgear","Havells","Circuit protection products for electrical distribution","MCB RCCB"],
+    ["Havells Modular Switches & Sockets","Modular Accessories","Havells","Switches, sockets and wiring accessories","SWITCHES"],
+    ["Havells LED Panel & Flood Light","Lighting","Havells","Indoor and outdoor LED lighting range","LED LIGHTING"],
+    ["Philips LED Panel Light","Lighting","Philips","LED panel and downlight range for indoor spaces","PANEL LIGHT"],
+    ["Philips LED Bulb & Batten","Lighting","Philips","LED bulbs and linear lighting products","LED BULB"],
+    ["Philips Flood / Street Light","Lighting","Philips","Outdoor and area lighting range","OUTDOOR LIGHT"],
+    ["ABB MCB / MCCB","Switchgear","ABB","Low-voltage circuit protection products","MCB MCCB"],
+    ["ABB Contactor & Overload Relay","Switchgear","ABB","Motor control and protection components","CONTACTOR"],
+    ["ABB Distribution & Panel Components","Switchgear","ABB","Electrical distribution and panel components","PANEL"],
+    ["Schneider Acti9 MCB / RCCB","Switchgear","Schneider","Modular circuit protection product family","ACTI9"],
+    ["Schneider EasyPact MCCB","Switchgear","Schneider","Moulded case circuit breaker product family","MCCB"],
+    ["Schneider Contactor & Control Relay","Switchgear","Schneider","Industrial control and motor switching products","CONTROL"],
+    ["Siemens MCB / MCCB","Switchgear","Siemens","Low-voltage protection and switching products","PROTECTION"],
+    ["Siemens Contactor & Overload Relay","Switchgear","Siemens","Motor control and overload protection products","MOTOR CONTROL"],
+    ["Siemens Industrial Control Components","Switchgear","Siemens","Industrial control and automation components","AUTOMATION"],
+    ["L&T / Lauritz Knudsen MCB","Switchgear","L&T","Low-voltage circuit protection range","MCB"],
+    ["L&T / Lauritz Knudsen MCCB","Switchgear","L&T","Moulded case circuit breaker range","MCCB"],
+    ["L&T / Lauritz Knudsen Contactor","Switchgear","L&T","Contactors and motor control products","CONTACTOR"],
+    ["D-Link Cat6 Network Cable","Networking & CCTV","D-Link","Structured cabling and network connectivity","CAT6"],
+    ["D-Link 8 / 16 Port Network Switch","Networking & CCTV","D-Link","Wired network switching products","NETWORK SWITCH"],
+    ["D-Link Wi-Fi Router & Access Point","Networking & CCTV","D-Link","Wireless networking products for offices and homes","WI-FI"],
+    ["CP PLUS Bullet CCTV Camera","Networking & CCTV","CP Plus","Outdoor video surveillance camera range","BULLET CAMERA"],
+    ["CP PLUS Dome CCTV Camera","Networking & CCTV","CP Plus","Indoor video surveillance camera range","DOME CAMERA"],
+    ["CP PLUS DVR / NVR Recorder","Networking & CCTV","CP Plus","Video recording and surveillance system products","DVR NVR"]
+  ];
+  brandExpansion.forEach((x,i)=>products.push({
+    id:40+i,name:x[0],category:x[1],brand:x[2],desc:x[3],symbol:"✦",tag:x[4],
+    image:imagePool[i%imagePool.length]
+  }));
   const imagePool=[
     "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=900&q=85",
     "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
