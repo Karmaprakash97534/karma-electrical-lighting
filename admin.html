@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Karma Brothers | Admin</title>
+  <meta name="theme-color" content="#101b33">
+  <style>
+    :root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f3f5f9}*{box-sizing:border-box}body{margin:0}.top{background:#101b33;color:white;padding:20px max(20px,calc((100% - 1080px)/2))}.top strong{font-size:20px}.wrap{max-width:1080px;margin:28px auto;padding:0 16px}.panel{background:white;border:1px solid #e1e6ef;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px #1720330a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}input,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #cbd3df;width:100%}button{background:#d4a94e;color:#172033;font-weight:700;border:0;cursor:pointer}.muted{color:#657087;font-size:14px}.hidden{display:none}.metric{font-size:28px;font-weight:800}.item{padding:13px 0;border-bottom:1px solid #edf0f5}.status{margin-top:12px;white-space:pre-wrap}.danger{color:#b42318}@media(max-width:600px){.panel{padding:16px}.wrap{margin:18px auto}}
+  </style>
+</head>
+<body>
+<header class="top"><strong>KARMA BROTHERS</strong><div class="muted" style="color:#c7d0df">Business Admin • Inventory & Operations</div></header>
+<main class="wrap">
+  <section class="panel" id="setup">
+    <h2>Connect your business system</h2>
+    <p class="muted">Add your Supabase project URL and publishable/anon key. These are public client credentials; never enter a service-role key here.</p>
+    <div class="grid"><input id="supabaseUrl" placeholder="https://your-project.supabase.co"><input id="supabaseKey" placeholder="Supabase publishable / anon key"></div>
+    <p><button id="saveConfig">Save configuration on this device</button></p>
+  </section>
+  <section class="panel" id="login">
+    <h2>Admin Login</h2><div class="grid"><input id="email" type="email" placeholder="Admin email"><input id="password" type="password" placeholder="Password"></div>
+    <p><button id="signIn">Sign in</button></p><p class="muted">Admin account must first be created in Supabase Auth and assigned the admin role by the owner.</p>
+  </section>
+  <section class="hidden" id="dashboard">
+    <div class="panel"><div class="grid"><div><div class="muted">Active inventory items</div><div class="metric" id="productCount">—</div></div><div><div class="muted">Low / out of stock</div><div class="metric" id="alertCount">—</div></div></div><p><button id="refresh">Refresh stock</button> <button id="signOut" style="background:#e8edf5">Sign out</button></p></div>
+    <div class="panel"><h2>Add product</h2><div class="grid"><input id="pName" placeholder="Product name"><input id="pBrand" placeholder="Brand"><input id="pCategory" placeholder="Category"><input id="pModel" placeholder="Model / SKU"><input id="pUnit" placeholder="Unit (pcs, box, m)" value="pcs"><input id="pThreshold" type="number" min="0" placeholder="Low-stock threshold"></div><p><button id="addProduct">Save product</button></p></div>
+    <div class="panel"><h2>Stock movement</h2><div class="grid"><input id="stockProduct" placeholder="Product UUID"><input id="stockQty" type="number" min="0.01" step="0.01" placeholder="Quantity"><input id="stockNote" placeholder="Note / customer / site"><input id="stockLocation" placeholder="Location"></div><p><button id="stockIn">Stock IN</button> <button id="stockOut" style="background:#e8edf5">Stock OUT</button></p><p class="muted">Use the product UUID shown in the inventory list. Stock OUT is blocked if quantity is insufficient.</p></div>
+    <div class="panel"><h2>Current stock</h2><div id="inventory"></div></div>
+  </section>
+  <p class="muted status" id="status" role="status">Setup required. This admin page needs the backend and Supabase schema configured before sign-in can work.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js"></script>
+</body></html>
