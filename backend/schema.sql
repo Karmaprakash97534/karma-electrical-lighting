@@ -29,7 +29,7 @@ create table if not exists public.stock_movements (
   id uuid primary key default gen_random_uuid(),
   product_id uuid not null references public.products(id),
   movement_type text not null check (movement_type in ('IN','OUT','ADJUST')),
-  quantity numeric(12,2) not null check (quantity > 0),
+  quantity numeric(12,2) not null check (quantity <> 0),
   note text,
   location text,
   actor_id uuid references auth.users(id),
