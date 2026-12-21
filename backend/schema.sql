@@ -144,6 +144,22 @@ begin
   return new_id;
 end; $$;
 
+-- SECURITY DEFINER helper avoids recursive RLS checks on profiles.
+create or replace function public.is_active_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin' and active = true
+  );
+$;
+revoke all on function public.is_active_admin() from public;
+grant execute on function public.is_active_admin() to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.products enable row level security;
 alter table public.stock_movements enable row level security;
@@ -163,15 +179,15 @@ drop policy if exists "Users read own profile" on public.profiles;
 create policy "Users read own profile" on public.profiles for select to authenticated using (id = auth.uid());
 drop policy if exists "Admin manages profiles" on public.profiles;
 create policy "Admin manages profiles" on public.profiles for all to authenticated
-using (exists(select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and p.active))
-with check (exists(select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and p.active));
+using (public.is_active_admin())
+with check (public.is_active_admin());
 
 do $$
 declare t text;
 begin
   foreach t in array array['stock_movements','customers','projects','project_materials','quotations','quotation_items','payments'] loop
     execute format('drop policy if exists "Admin full access" on public.%I', t);
-    execute format('create policy "Admin full access" on public.%I for all to authenticated using (exists(select 1 from public.profiles p where p.id = auth.uid() and p.role = ''admin'' and p.active)) with check (exists(select 1 from public.profiles p where p.id = auth.uid() and p.role = ''admin'' and p.active))', t);
+    execute format('create policy "Admin full access" on public.%I for all to authenticated using (public.is_active_admin()) with check (public.is_active_admin())', t);
   end loop;
 end $$;
 
