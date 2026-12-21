@@ -103,18 +103,33 @@ function productArtwork(p){
   let chosenBrand=new URLSearchParams(location.search).get("brand")||"All";
   let term="";
   let sort="popular";
+  const brandControl=toolbar.querySelector("#brandSelect");
+  const searchControl=toolbar.querySelector("#catalogueSearch");
+  const sortControl=toolbar.querySelector("#sortProducts");
+  brandControl.value=chosenBrand;
+  const clearButton=document.createElement("button");
+  clearButton.type="button";
+  clearButton.className="catalogue-clear";
+  clearButton.textContent="Clear filters";
+  clearButton.setAttribute("aria-label","Clear all catalogue filters");
+  toolbar.appendChild(clearButton);
+  document.getElementById("catalogueCount").setAttribute("aria-live","polite");
   function paint(){
     let found=products.filter(p=>(chosenCategory==="All"||p.category===chosenCategory)&&(chosenBrand==="All"||p.brand.toLowerCase().includes(chosenBrand.toLowerCase()))&&[p.name,p.category,p.brand,p.desc,p.tag].join(" ").toLowerCase().includes(term));
     if(sort==="az")found.sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==="za")found.sort((a,b)=>b.name.localeCompare(a.name));
     document.getElementById("catalogueCount").textContent=found.length+" products";
     categoryBar.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.category===chosenCategory));
-    grid.innerHTML=found.map(p=>'<article class="product"><div class="product-visual"><span class="tag">'+p.tag+'</span><img class="product-photo" src="'+productArtwork(p)+'" alt="Illustration of '+p.name+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="symbol">'+p.symbol+'</span></div><div class="product-meta">'+p.category+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><p class="product-brand">'+p.brand+'</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" type="button" data-quote="'+p.id+'">Get Best Price ↗</button></div></article>').join("")||'<div class="catalogue-empty">No matching products. Try another search or category.</div>';
+    grid.setAttribute("aria-live","polite");
+    grid.innerHTML=found.map(p=>'<article class="product"><div class="product-visual"><span class="tag">'+p.tag+'</span><img class="product-photo" src="'+productArtwork(p)+'" alt="Illustration of '+p.name+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="symbol">'+p.symbol+'</span></div><div class="product-meta">'+p.category+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><p class="product-brand">'+p.brand+'</p><p class="product-availability">Model, specification &amp; stock: confirm on enquiry</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" type="button" data-quote="'+p.id+'">Get Best Price ↗</button></div></article>').join("")||'<div class="catalogue-empty"><strong>No matching products found.</strong><p>Try a different keyword or clear your filters.</p><button type="button" class="catalogue-reset">Show all products</button></div>';
   }
   categoryBar.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;chosenCategory=b.dataset.category;paint();});
-  toolbar.querySelector("#catalogueSearch").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();paint();});
-  toolbar.querySelector("#brandSelect").addEventListener("change",e=>{chosenBrand=e.target.value;paint();});
-  toolbar.querySelector("#sortProducts").addEventListener("change",e=>{sort=e.target.value;paint();});
+  searchControl.addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();paint();});
+  brandControl.addEventListener("change",e=>{chosenBrand=e.target.value;paint();});
+  sortControl.addEventListener("change",e=>{sort=e.target.value;paint();});
+  function resetFilters(){chosenCategory="All";chosenBrand="All";term="";sort="popular";searchControl.value="";brandControl.value="All";sortControl.value="popular";paint();}
+  clearButton.addEventListener("click",resetFilters);
+  grid.addEventListener("click",e=>{if(e.target.closest(".catalogue-reset"))resetFilters();});
   grid.addEventListener("click",e=>{const b=e.target.closest("[data-quote]");if(!b)return;const p=products.find(x=>x.id===Number(b.dataset.quote));if(!p)return;const msg='Hello Karma Brothers, please share the best price, specifications and availability. Product: '+p.name+'. Category: '+p.category+'. Brand: '+p.brand+'. Quantity: __. Delivery location: __.';window.open('https://wa.me/918120702868?text='+encodeURIComponent(msg),'_blank','noopener');});
   paint();
 })();
