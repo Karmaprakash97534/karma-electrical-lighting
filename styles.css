@@ -234,3 +234,22 @@ footer a:hover{color:#f0c58c}
 @media (prefers-reduced-motion:reduce) {
   .product-brand,.brand-logo-row .brand-word { animation:none!important; }
 }
+
+/* One-at-a-time brand name replacement animation */
+.brand-logo-row{min-height:62px;overflow:hidden}
+.brand-logo-row .brand-rotator{
+  min-width:190px;
+  padding:8px 16px;
+  animation:brandRotateIn .65s cubic-bezier(.2,.75,.25,1) both;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.brand-logo-row .brand-rotator-out{opacity:0;transform:translateY(18px) scale(.94)}
+.brand-logo-row .brand-rotator-in{animation:brandRotateIn .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes brandRotateIn{
+  from{opacity:0;transform:translateY(-18px) scale(.94);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.brand-word.schneider{display:inline-flex;flex-direction:row;line-height:1}
+@media(prefers-reduced-motion:reduce){
+ .brand-logo-row .brand-rotator{animation:none!important;transition:none!important}
+}
