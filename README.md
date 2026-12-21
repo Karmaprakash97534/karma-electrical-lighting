@@ -47,3 +47,11 @@ The dashboard is a browser-only MVP using `localStorage`. Seed records are illus
 - Main brands: Polycab, Havells, D-Link, CP Plus, ABB, Schneider Electric, Siemens, L&T and Philips.
 - Search metadata, canonical URL, Open Graph tags, LocalBusiness structured data, robots.txt and sitemap.xml are maintained in the site root.
 - Search engine indexing and rankings are controlled by search engines; submit the sitemap in Google Search Console and verify each eligible business location in Google Business Profile.
+
+
+## Admin and inventory system (starter)
+- Admin page: [Open KARMA BROTHERS Admin](https://karmaprakash97534.github.io/karma-electrical-lighting/admin.html)
+- Backend setup and deployment: [backend/README.md](backend/README.md)
+- Database schema for Supabase: [backend/schema.sql](backend/schema.sql)
+
+The admin dashboard requires a Supabase project and a separately deployed Node.js backend. It is not live-connected until those owner-controlled setup steps are completed. Sample catalogue entries are not verified stock.
