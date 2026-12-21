@@ -183,3 +183,20 @@ footer a:hover{color:#f0c58c}
 
 .header nav a[aria-current="page"]{color:#b47b35;font-weight:800}
 @media(max-width:620px){.header nav a{padding:5px 0}}
+
+/* KARMA BROTHERS sliding brand entrance */
+@keyframes karmaBrandSlideIn {
+  0% { opacity:0; transform:translateX(-46px); filter:blur(3px); }
+  70% { opacity:1; transform:translateX(5px); filter:blur(0); }
+  100% { opacity:1; transform:translateX(0); filter:blur(0); }
+}
+@keyframes karmaMarkReveal {
+  0% { opacity:0; transform:translateX(-18px) rotate(-14deg) scale(.82); }
+  100% { opacity:1; transform:translateX(0) rotate(0) scale(1); }
+}
+.header .brand { animation:karmaBrandSlideIn .9s cubic-bezier(.2,.75,.25,1) both; transform-origin:left center; }
+.header .brandmark { animation:karmaMarkReveal .75s .12s cubic-bezier(.2,.75,.25,1) both; }
+.header .brand > span:last-child { display:inline-block; }
+@media (prefers-reduced-motion:reduce) {
+  .header .brand,.header .brandmark { animation:none!important; }
+}
