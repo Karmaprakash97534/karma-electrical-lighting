@@ -67,6 +67,27 @@
     image:imagePool[i%imagePool.length]
   }));
   extra.forEach((x,i)=>products.push({id:15+i,name:x[0],category:x[1],brand:x[2],desc:x[3],symbol:"✦",tag:x[4],image:imagePool[i%imagePool.length]}));
+
+function productArtwork(p){
+  const name=String(p.name||"Product");
+  const category=String(p.category||"Electrical");
+  const seed=[...name].reduce((a,ch)=>((a*31)+ch.charCodeAt(0))>>>0,17);
+  const hue=seed%360, hue2=(hue+65)%360;
+  const label=name.replace(/&/g,"and").slice(0,27);
+  const safe=label.replace(/[<>&"]/g,"");
+  let shape="";
+  if(/cable|wire|cord|patch/i.test(name)) shape='<path d="M80 155 C80 90 155 90 155 145 S225 200 225 125" fill="none" stroke="#f5c86b" stroke-width="20" stroke-linecap="round"/><path d="M80 155 C80 90 155 90 155 145 S225 200 225 125" fill="none" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/><rect x="211" y="104" width="34" height="42" rx="7" fill="#d8dee8"/>';
+  else if(/camera|cctv|dome/i.test(name)) shape='<path d="M82 115 Q155 65 228 115 L218 145 Q155 176 92 145Z" fill="#dce4eb"/><path d="M92 145 Q155 202 218 145 L205 178 Q155 215 105 178Z" fill="#aab8c6"/><circle cx="155" cy="145" r="24" fill="#26384b"/><circle cx="155" cy="145" r="12" fill="#5ed0d4"/>';
+  else if(/light|bulb|panel|batten|lamp|flood|street/i.test(name)) shape='<rect x="77" y="84" width="156" height="105" rx="15" fill="#e9edf2" stroke="#aab6c4" stroke-width="5"/><rect x="92" y="99" width="126" height="75" rx="8" fill="#fff8d7"/><path d="M108 115h94M108 132h94M108 149h94" stroke="#f4d77c" stroke-width="5" stroke-linecap="round"/>';
+  else if(/switch|mcb|mccb|rccb|breaker|isolator|relay|contactor|db|distribution/i.test(name)) shape='<rect x="98" y="66" width="115" height="150" rx="12" fill="#edf1f5" stroke="#aab6c4" stroke-width="5"/><rect x="126" y="88" width="60" height="62" rx="8" fill="#d6e0e8"/><rect x="141" y="99" width="30" height="43" rx="8" fill="#526b80"/><circle cx="156" cy="177" r="8" fill="#58a98a"/><path d="M116 198h80" stroke="#aab6c4" stroke-width="5"/>';
+  else if(/router|switch|network|wi-fi|poe|rack/i.test(name)) shape='<rect x="68" y="111" width="174" height="82" rx="12" fill="#dce5ed" stroke="#aab8c7" stroke-width="5"/><path d="M104 110V77M208 110V77" stroke="#657e94" stroke-width="7" stroke-linecap="round"/><circle cx="105" cy="159" r="6" fill="#54b68d"/><circle cx="128" cy="159" r="6" fill="#54b68d"/><path d="M153 159h62" stroke="#8095a8" stroke-width="6" stroke-linecap="round"/>';
+  else if(/pipe|conduit|box|tray|gland|lug|coupler|bend|raceway/i.test(name)) shape='<rect x="78" y="92" width="155" height="105" rx="12" fill="#dce7e4" stroke="#91aaa2" stroke-width="5"/><rect x="99" y="112" width="113" height="65" rx="7" fill="#f7faf9" stroke="#91aaa2" stroke-width="4"/><circle cx="112" cy="125" r="5" fill="#91aaa2"/><circle cx="198" cy="164" r="5" fill="#91aaa2"/>';
+  else shape='<path d="M155 65 226 105v85l-71 40-71-40v-85Z" fill="#e4ebf1" stroke="#9aabba" stroke-width="5"/><path d="m155 65 71 40-71 42-71-42Z" fill="#fff"/><path d="M155 147v83" stroke="#9aabba" stroke-width="5"/>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 270"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl('+hue+',34%,96%)"/><stop offset="1" stop-color="hsl('+hue2+',36%,88%)"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#23364a" flood-opacity=".16"/></filter></defs><rect width="310" height="270" rx="20" fill="url(#bg)"/><circle cx="258" cy="47" r="35" fill="hsl('+hue+',50%,78%)" opacity=".45"/><circle cx="48" cy="220" r="50" fill="hsl('+hue2+',45%,78%)" opacity=".35"/><g filter="url(#s)">'+shape+'</g><rect x="16" y="222" width="278" height="32" rx="8" fill="#fff" opacity=".86"/><text x="155" y="243" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#25384b">'+safe+'</text></svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+  products.forEach(p=>{p.image=productArtwork(p);});
   const section=document.querySelector(".products-section");
   const heading=section?.querySelector(".section-heading");
   if(!section||!heading||!grid)return;
@@ -88,7 +109,7 @@
     if(sort==="za")found.sort((a,b)=>b.name.localeCompare(a.name));
     document.getElementById("catalogueCount").textContent=found.length+" products";
     categoryBar.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.category===chosenCategory));
-    grid.innerHTML=found.map(p=>'<article class="product"><div class="product-visual"><span class="tag">'+p.tag+'</span><img class="product-photo" src="'+p.image+'" alt="'+p.name+' product reference" loading="lazy" onerror="this.style.display=\'none\'"><span class="symbol">'+p.symbol+'</span></div><div class="product-meta">'+p.category+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><p class="product-brand">'+p.brand+'</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" type="button" data-quote="'+p.id+'">Get Best Price ↗</button></div></article>').join("")||'<div class="catalogue-empty">No matching products. Try another search or category.</div>';
+    grid.innerHTML=found.map(p=>'<article class="product"><div class="product-visual"><span class="tag">'+p.tag+'</span><img class="product-photo" src="'+productArtwork(p)+'" alt="Illustration of '+p.name+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="symbol">'+p.symbol+'</span></div><div class="product-meta">'+p.category+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><p class="product-brand">'+p.brand+'</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" type="button" data-quote="'+p.id+'">Get Best Price ↗</button></div></article>').join("")||'<div class="catalogue-empty">No matching products. Try another search or category.</div>';
   }
   categoryBar.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;chosenCategory=b.dataset.category;paint();});
   toolbar.querySelector("#catalogueSearch").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();paint();});
