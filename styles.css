@@ -153,3 +153,30 @@ footer a:hover{color:#f0c58c}
 
 /* Product catalogue photography */
 .product-visual{background:#e8edf2}.product-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .45s ease}.product:hover .product-photo{transform:scale(1.06)}.product-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,45,.10),rgba(12,28,45,.22));pointer-events:none}.product-visual .tag{z-index:2}
+
+
+/* Premium industrial hero and brand showcase */
+.hero-showcase{border-radius:18px;min-height:430px;background:#15251f;box-shadow:0 28px 65px #16291f30}
+.hero-product-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-image-shade{position:absolute;inset:0;background:linear-gradient(135deg,#0b1c17a8 0%,#0b1c1740 48%,#0b1c17a8 100%)}
+.hero-showcase .hero-card{background:#f8faf1ed;backdrop-filter:blur(8px)}
+.hero-showcase .card-a{top:32px;left:25px}
+.hero-showcase .card-b{right:22px;bottom:62px}
+.hero-showcase .hero-caption{z-index:2;bottom:22px;left:25px}
+.brand-showcase{padding:28px 8% 30px;background:#fff;border-bottom:1px solid #e9eee7;text-align:center}
+.brand-showcase-label{font-size:9px;font-weight:800;letter-spacing:.2em;color:#879287;margin-bottom:19px}
+.brand-logo-row{display:flex;justify-content:center;align-items:center;gap:clamp(18px,3.2vw,48px);flex-wrap:wrap}
+.brand-word{display:inline-flex;align-items:center;justify-content:center;min-height:32px;color:#24372d;font-family:Arial,sans-serif;font-size:clamp(14px,1.6vw,21px);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.brand-word.polycab{color:#d51f27;letter-spacing:.01em}
+.brand-word.havells{color:#d5262f;letter-spacing:.04em}
+.brand-word.abb{color:#e1262f;font-size:25px;letter-spacing:.06em}
+.brand-word.schneider{color:#23864a;font-size:16px;display:inline-flex;flex-direction:column;line-height:1}
+.brand-word.schneider b{font-size:9px;letter-spacing:.16em}
+.brand-word.siemens{color:#009a9a;letter-spacing:.08em}
+.brand-word.lt{color:#1761a5;font-size:24px;font-style:italic}
+.brand-word.philips{color:#1762a5;letter-spacing:.05em}
+.brand-word.dlink{color:#e5a400;font-size:21px}
+.brand-word.cpplus{color:#d8232a;letter-spacing:.03em}
+.product-photo{width:100%;height:100%;object-fit:contain;display:block}
+.product-visual .symbol{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 7% 45px;gap:32px}.hero-showcase{min-height:330px;width:100%}.brand-showcase{padding:24px 6%}.brand-logo-row{gap:17px 23px}.brand-word{font-size:14px}.brand-word.abb,.brand-word.lt{font-size:20px}}
