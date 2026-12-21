@@ -50,3 +50,31 @@ document.getElementById('inquiryForm')?.addEventListener('submit',function(event
   ].join('\n');
   window.open('https://wa.me/918120702868?text='+encodeURIComponent(textMessage),'_blank','noopener,noreferrer');
 });
+
+
+/* Rotate featured manufacturer names one at a time */
+(function(){
+  const node=document.getElementById('brandRotator');
+  if(!node) return;
+  const brands=[
+    {name:'POLYCAB',className:'polycab'},
+    {name:'HAVELLS',className:'havells'},
+    {name:'ABB',className:'abb'},
+    {name:'Schneider Electric',className:'schneider'},
+    {name:'SIEMENS',className:'siemens'},
+    {name:'L&T',className:'lt'},
+    {name:'PHILIPS',className:'philips'},
+    {name:'D-Link',className:'dlink'},
+    {name:'CP PLUS',className:'cpplus'}
+  ];
+  let index=0;
+  window.setInterval(()=>{
+    node.classList.add('brand-rotator-out');
+    window.setTimeout(()=>{
+      index=(index+1)%brands.length;
+      node.textContent=brands[index].name;
+      node.className='brand-word brand-rotator '+brands[index].className+' brand-rotator-in';
+      window.setTimeout(()=>node.classList.remove('brand-rotator-in'),650);
+    },320);
+  },2100);
+})();
