@@ -1,6 +1,6 @@
 # Karma Brothers — Industrial Electrical, Switchgear, Lighting, Networking & CCTV
 
-Official business website for Karma Brothers, serving Indore and Dhamnod, Madhya Pradesh. Contact: +91 81207 02868 / +91 91091 57019 · karmabrothers2024@gmail.com · GSTIN 23HJYPK6834C1ZT.
+Official business website for Karma Brothers, serving Indore, Rau, Mhow, Pithampur, Betma, Depalpur, Dhar, Dhamnod and nearby areas in Madhya Pradesh. Contact: +91 81207 02868 / +91 91091 57019 · karmabrothers2024@gmail.com · GSTIN 23HJYPK6834C1ZT.
 
 ## Run locally
 Open `index.html` in a browser, or use VS Code Live Server.
@@ -43,7 +43,7 @@ The dashboard is a browser-only MVP using `localStorage`. Seed records are illus
 
 ## Business profile and SEO
 - Primary business name: Karma Brothers.
-- Service areas: Indore and Dhamnod, Madhya Pradesh.
+- Service areas: Indore, Rau, Mhow, Pithampur, Betma, Depalpur, Dhar, Dhamnod and nearby areas along the Indore–Dhamnod corridor. Confirm delivery/service availability for each enquiry.
 - Main brands: Polycab, Havells, D-Link, CP Plus, ABB, Schneider Electric, Siemens, L&T and Philips.
 - Search metadata, canonical URL, Open Graph tags, LocalBusiness structured data, robots.txt and sitemap.xml are maintained in the site root.
 - Search engine indexing and rankings are controlled by search engines; submit the sitemap in Google Search Console and verify each eligible business location in Google Business Profile.
