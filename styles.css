@@ -203,3 +203,34 @@ footer a:hover{color:#f0c58c}
 @media (prefers-reduced-motion:reduce) {
   .header .brand { animation:none!important; }
 }
+
+
+/* Animated product and manufacturer brand names */
+@keyframes productBrandFloat {
+  0%,100% { transform:translateX(0); }
+  50% { transform:translateX(6px); }
+}
+@keyframes showcaseBrandSlide {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+.product-brand {
+  display:inline-block;
+  animation:productBrandFloat 2.8s ease-in-out infinite;
+  transform-origin:left center;
+  will-change:transform;
+}
+.brand-logo-row .brand-word {
+  animation:showcaseBrandSlide 2.6s ease-in-out infinite;
+  transition:filter .25s ease, transform .25s ease;
+}
+.brand-logo-row .brand-word:nth-child(2n) { animation-delay:.25s; }
+.brand-logo-row .brand-word:nth-child(3n) { animation-delay:.5s; }
+.brand-logo-row .brand-word:hover {
+  animation-play-state:paused;
+  filter:drop-shadow(0 5px 5px #172b402b);
+  transform:scale(1.08);
+}
+@media (prefers-reduced-motion:reduce) {
+  .product-brand,.brand-logo-row .brand-word { animation:none!important; }
+}
