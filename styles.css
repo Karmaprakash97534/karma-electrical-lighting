@@ -253,3 +253,40 @@ footer a:hover{color:#f0c58c}
 @media(prefers-reduced-motion:reduce){
  .brand-logo-row .brand-rotator{animation:none!important;transition:none!important}
 }
+
+/* Premium dimensional brand-name carousel */
+.brand-logo-row{perspective:1000px;min-height:100px;padding:12px 8px}
+.brand-logo-row .brand-rotator{
+  min-width:clamp(190px,34vw,330px);
+  min-height:70px;
+  padding:12px 24px;
+  border:1px solid #e6ecdf;
+  border-radius:16px;
+  background:linear-gradient(135deg,#ffffff 0%,#f3f7ed 100%);
+  box-shadow:0 13px 30px #1d302815,inset 0 1px 0 #fff;
+  font-size:clamp(25px,4.2vw,43px);
+  letter-spacing:.015em;
+  transform-style:preserve-3d;
+  transition:opacity .36s ease,filter .36s ease;
+  animation:brandDepthIn .72s cubic-bezier(.2,.8,.2,1) both;
+}
+.brand-logo-row .brand-rotator-out{opacity:0;filter:blur(5px);transform:perspective(700px) rotateX(65deg) rotateY(-24deg) translateY(24px) scale(.78)}
+.brand-logo-row .brand-rotator-in{animation:brandDepthIn .72s cubic-bezier(.2,.8,.2,1) both}
+@keyframes brandDepthIn{
+  0%{opacity:0;transform:perspective(700px) rotateX(-65deg) rotateY(24deg) translateY(-25px) scale(.72);filter:blur(6px)}
+  65%{opacity:1;transform:perspective(700px) rotateX(8deg) rotateY(-4deg) translateY(3px) scale(1.06);filter:blur(0)}
+  100%{opacity:1;transform:perspective(700px) rotateX(0) rotateY(0) translateY(0) scale(1)}
+}
+.brand-rotator.polycab{font-size:clamp(30px,5vw,48px);letter-spacing:.04em}
+.brand-rotator.havells{font-size:clamp(27px,4.4vw,42px);letter-spacing:.12em}
+.brand-rotator.abb{font-size:clamp(38px,6vw,58px);letter-spacing:.12em}
+.brand-rotator.schneider{font-size:clamp(21px,3.5vw,34px);letter-spacing:-.025em}
+.brand-rotator.siemens{font-size:clamp(29px,4.7vw,45px);letter-spacing:.1em}
+.brand-rotator.lt{font-size:clamp(40px,6.2vw,60px);font-style:italic}
+.brand-rotator.philips{font-size:clamp(29px,4.8vw,46px);letter-spacing:.08em}
+.brand-rotator.dlink{font-size:clamp(32px,5vw,49px);letter-spacing:-.04em}
+.brand-rotator.cpplus{font-size:clamp(28px,4.5vw,43px);letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){
+ .brand-logo-row .brand-rotator,.brand-logo-row .brand-rotator-in{animation:none!important;transition:none!important}
+}
+@media(max-width:480px){.brand-logo-row{min-height:88px}.brand-logo-row .brand-rotator{min-width:0;width:88%;min-height:62px}}
