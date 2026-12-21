@@ -16,8 +16,9 @@
         index = (index + 1) % brands.length;
         node.textContent = brands[index][0];
         node.className = 'brand-word brand-rotator ' + brands[index][1] + ' brand-rotator-in';
-      }, 300);
-    }, 2200);
+        node.setAttribute('aria-label', brands[index][0]);
+      }, 360);
+    }, 2100);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', startBrandRotator);
