@@ -1,6 +1,6 @@
-# Karma Electrical & Lighting website
+# Karma Brothers — Industrial Electrical, Switchgear, Lighting, Networking & CCTV
 
-A responsive storefront starter for Karma Electrical & Lighting, Dhamnod, Madhya Pradesh.
+Official business website for Karma Brothers, serving Indore and Dhamnod, Madhya Pradesh. Contact: +91 81207 02868 / +91 91091 57019 · karmabrothers2024@gmail.com · GSTIN 23HJYPK6834C1ZT.
 
 ## Run locally
 Open `index.html` in a browser, or use VS Code Live Server.
@@ -9,7 +9,7 @@ Open `index.html` in a browser, or use VS Code Live Server.
 - Responsive premium storefront
 - Category filters and sample product catalogue
 - Shopping cart
-- Checkout form that sends an order request to WhatsApp (+91 62320 87158)
+- Checkout form that sends an order request to WhatsApp (+91 81207 02868)
 - Retail and wholesale enquiry links
 
 ## Important before accepting real orders
@@ -39,3 +39,11 @@ Open `service-inventory.html` to use the light-fitting service and stock invento
 
 ### Demo data and limitations
 The dashboard is a browser-only MVP using `localStorage`. Seed records are illustrative and should be replaced with actual business data. Data is local to the browser/device and is not a secure multi-user inventory system. For production, implement a backend API and PostgreSQL database, staff authentication/roles, server-side validation, transactional stock ledger, audit history, backups, and deployment monitoring. The current CSV export is an operational convenience, not a backup strategy.
+
+
+## Business profile and SEO
+- Primary business name: Karma Brothers.
+- Service areas: Indore and Dhamnod, Madhya Pradesh.
+- Main brands: Polycab, Havells, D-Link, CP Plus, ABB, Schneider Electric, Siemens, L&T and Philips.
+- Search metadata, canonical URL, Open Graph tags, LocalBusiness structured data, robots.txt and sitemap.xml are maintained in the site root.
+- Search engine indexing and rankings are controlled by search engines; submit the sitemap in Google Search Console and verify each eligible business location in Google Business Profile.
