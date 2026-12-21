@@ -21,3 +21,21 @@ Open `index.html` in a browser, or use VS Code Live Server.
 
 ## Deploy
 Upload these files to a static host such as GitHub Pages, Netlify or Vercel. For production checkout/payment functionality, deploy a backend as well.
+
+
+## Operations dashboard (new)
+Open `service-inventory.html` to use the light-fitting service and stock inventory dashboard.
+
+### Service management
+- Create and edit customer service jobs.
+- Capture customer contact, address, service type, visit date and technician.
+- Track Requested → Scheduled → In Progress → Completed; Cancelled can be set while editing.
+
+### Inventory management
+- Maintain SKU, category, quantity, reorder level, unit cost and selling price.
+- Filter low-stock and out-of-stock items.
+- Record stock-in and stock-out movements with a quantity check.
+- Export product and service records to CSV.
+
+### Demo data and limitations
+The dashboard is a browser-only MVP using `localStorage`. Seed records are illustrative and should be replaced with actual business data. Data is local to the browser/device and is not a secure multi-user inventory system. For production, implement a backend API and PostgreSQL database, staff authentication/roles, server-side validation, transactional stock ledger, audit history, backups, and deployment monitoring. The current CSV export is an operational convenience, not a backup strategy.
