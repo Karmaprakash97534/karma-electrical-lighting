@@ -150,3 +150,6 @@ footer a:hover{color:#f0c58c}
 .inquiry-error{color:#b42318;font-size:11px;margin:8px 0 0}
 @media(max-width:760px){.inquiry-section{grid-template-columns:1fr;gap:28px}.inquiry-form{padding:22px}.inquiry-contact{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:440px){.inquiry-fields{grid-template-columns:1fr}.inquiry-fields .field-wide{grid-column:auto}.inquiry-form-head{align-items:flex-start;flex-direction:column}}
+
+/* Product catalogue photography */
+.product-visual{background:#e8edf2}.product-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .45s ease}.product:hover .product-photo{transform:scale(1.06)}.product-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,45,.10),rgba(12,28,45,.22));pointer-events:none}.product-visual .tag{z-index:2}
