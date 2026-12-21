@@ -180,3 +180,6 @@ footer a:hover{color:#f0c58c}
 .product-photo{width:100%;height:100%;object-fit:contain;display:block}
 .product-visual .symbol{display:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 7% 45px;gap:32px}.hero-showcase{min-height:330px;width:100%}.brand-showcase{padding:24px 6%}.brand-logo-row{gap:17px 23px}.brand-word{font-size:14px}.brand-word.abb,.brand-word.lt{font-size:20px}}
+
+.header nav a[aria-current="page"]{color:#b47b35;font-weight:800}
+@media(max-width:620px){.header nav a{padding:5px 0}}
