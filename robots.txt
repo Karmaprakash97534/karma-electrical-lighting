@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karmaprakash97534.github.io/karma-electrical-lighting/sitemap.xml
